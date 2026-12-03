@@ -20,4 +20,4 @@ Then replace this README, and add the repository's own rules under "This project
 
 ## License
 
-[MIT](LICENSE)
+Copyright (c) 2026 joshwlivingston. [MIT License](https://opensource.org/license/mit).
