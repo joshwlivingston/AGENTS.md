@@ -53,18 +53,21 @@ This covers README files, docs, docstrings, comments, error messages, issues, pu
 
 ## Issue, plan, execute
 
-All work goes through GitHub issues and pull requests. It takes three separate sessions. No session depends on another's chat history. The issue, the plan file and git hold everything.
+All work goes through GitHub issues and pull requests. It takes three separate sessions, in this order: issue, plan, execute. No session depends on another's chat history. The issue, the plan file and git hold everything.
 
 N is the issue's number on GitHub.
 
-1. Capture. During other work, a finding outside the task becomes an issue draft. See [Incidental findings](#incidental-findings). The work continues.
-2. Plan. A new session, started with `plan N`.
-    - If the tool has a plan mode, enter it before any other tool call.
-    - Read #N: body, comments, parent, sub-issues, blockers. Read the repository's rules. Change no code.
+1. Capture. During other work, a finding outside the task becomes an issue draft. See [Incidental findings](#incidental-findings). The work continues. A session that files an issue doesn't plan or start that issue.
+2. Plan. A new session, started with `plan N`. It only plans.
+    - Read #N: body, comments, parent, sub-issues, blockers. Read the repository's rules.
     - If [Choosing the next issue](#checklists) would skip #N, name the dependency and stop.
     - If an answer would change the plan, ask and wait.
+    - Show the whole plan in chat as formatted markdown. Don't use the tool's plan mode.
+    - The plan refers to #N. It never rewrites #N.
+    - Change nothing in the repository: no worktree, branch, commit, code or doc edit. In the repository, the plan file is the only file written.
+    - A GitHub change, such as filing a new issue or editing another one, waits for approval of its exact text. See [Who does what](#who-does-what). Create no new label.
     - After the user approves, save the plan as `plans/N.md`. See [Implementation plans](#implementation-plans). `plans/` is gitignored.
-    - Write no code.
+    - Stop at the approved plan.
 3. Execute. A new session, started with `execute N`.
     - Read `plans/N.md` and #N. If the plan file is missing, say so and stop. Don't plan here.
     - Follow [Branch, commit, review, merge](#branch-commit-review-merge).
